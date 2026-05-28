@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Marketplace</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <h1>Marketplace</h1>
+
+    <h2>Sell Item</h2>
+    <form action="/sell_item" method="POST">
+        <input type="text" name="name" placeholder="Item Name" required><br>
+
+        <select name="category">
+            <option>Vegetable</option>
+            <option>Seeds</option>
+            <option>Tools</option>
+        </select><br>
+
+        <input type="number" name="price" placeholder="Price" required><br>
+        <input type="number" name="stock" placeholder="Stock Quantity" required><br>
+        <input type="text" name="seller" placeholder="Seller Name" required><br>
+
+        <button type="submit">Sell Item</button>
+    </form>
+
+    <h2>Available Market Items</h2>
+    {% for item in items %}
+        <div class="card">
+            <h3>{{ item.name }}</h3>
+            <p>Category: {{ item.category }}</p>
+            <p>Price: ₹{{ item.price }}</p>
+            <p>Stock: {{ item.stock }}</p>
+            <p>Seller: {{ item.seller }}</p>
+
+            <form action="/buy_item/{{ loop.index0 }}" method="POST">
+                <select name="payment">
+                    <option>Card</option>
+                    <option>COD</option>
+                </select><br>
+                <button type="submit">Buy</button>
+            </form>
+        </div>
+    {% endfor %}
+
+    <a href="/home"><button>Back Home</button></a>
+</div>
+</body>
+</html>

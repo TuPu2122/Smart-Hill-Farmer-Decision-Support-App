@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Farmer Section</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <h1>Farmer Section</h1>
+
+    <h2>1. Search Crop / Plantation Plan</h2>
+    <form action="/search_crop" method="POST">
+        <input type="text" name="crop_name" placeholder="Enter crop name (e.g. Tomato)" required><br>
+        <button type="submit">Search Crop</button>
+    </form>
+
+    {% if crop_info %}
+        <div class="card">
+            <h3>Plantation Details for {{ searched_crop.capitalize() }}</h3>
+            <p><strong>Suitable Soil:</strong> {{ crop_info.soil }}</p>
+            <p><strong>Best Season:</strong> {{ crop_info.season }}</p>
+            <p><strong>Water Requirement:</strong> {{ crop_info.water }}</p>
+            <p><strong>Approx Budget:</strong> {{ crop_info.budget }}</p>
+            <p><strong>Plantation Plan:</strong> {{ crop_info.plan }}</p>
+            <p><strong>Required Seeds:</strong> {{ crop_info.seeds }}</p>
+            <p><strong>Required Tools:</strong> {{ crop_info.tools }}</p>
+            <p><strong>Required Inputs/Fertilizers:</strong> {{ crop_info.inputs }}</p>
+        </div>
+    {% elif searched_crop %}
+        <div class="card">
+            <h3>No data found for "{{ searched_crop }}"</h3>
+            <p>Please try crops like Tomato, Potato, Wheat, or Cabbage.</p>
+        </div>
+    {% endif %}
+
+    <hr><br>
+
+    <h2>2. Crop Management System</h2>
+    <form action="/crop_recommend" method="POST">
+        <input type="text" name="fertility" placeholder="Land Fertility" required><br>
+        <input type="number" name="budget" placeholder="Budget" required><br>
+
+        <select name="season">
+            <option>Summer</option>
+            <option>Winter</option>
+            <option>Rainy</option>
+        </select><br>
+
+        <select name="soil">
+            <option>Loamy</option>
+            <option>Sandy</option>
+            <option>Clay</option>
+        </select><br>
+
+        <input type="number" name="water" placeholder="Water Availability" required><br>
+        <input type="text" name="veg_type" placeholder="Vegetation Type" required><br>
+
+        <button type="submit">Suggest Crop</button>
+    </form>
+
+    {% if recommended %}
+        <div class="card">
+            <h3>Recommended Crop: {{ recommended.name }}</h3>
+            <p><strong>Plantation Plan:</strong> {{ plan }}</p>
+        </div>
+    {% endif %}
+
+    <hr><br>
+
+    <h2>3. Daily Farming Task Manager</h2>
+    {% for task in tasks %}
+        <div class="card">{{ task }}</div>
+    {% endfor %}
+
+    <br>
+    <a href="/home"><button>Back Home</button></a>
+</div>
+</body>
+</html>
